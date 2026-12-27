@@ -1,0 +1,50 @@
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-pruebas.txt
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -q
+
+  # Baja las 88 grabaciones (3 GB) y vuelve a hacer todo, menos las redes. Solo cuando se pide a mano.
+  datos-reales:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-pruebas.txt
+      - run: python -m ondas descargar
+      - run: python -m ondas preparar
+      - run: python -m ondas
+      - run: pytest -q
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resultados
+          path: |
+            resultados
+            figuras

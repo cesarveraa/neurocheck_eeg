@@ -1,0 +1,10 @@
+/datos/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+
+# Lo que genera el cuaderno de version-original
+best_*.pt
+eeg_features*.csv

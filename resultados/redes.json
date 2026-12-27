@@ -1,0 +1,76 @@
+{
+ "EEGNet": {
+  "bien": 54,
+  "de": 65,
+  "acierto": 0.8308,
+  "intervalo": [
+   0.7218,
+   0.9028
+  ],
+  "equilibrado": 0.8405,
+  "por_grupo": [
+   {
+    "bien": 27,
+    "de": 29
+   },
+   {
+    "bien": 27,
+    "de": 36
+   }
+  ],
+  "mas_comun": 0.5538,
+  "confusion": [
+   [
+    27,
+    2
+   ],
+   [
+    9,
+    27
+   ]
+  ],
+  "auc": 0.8803,
+  "repartos": [
+   0.6542,
+   0.8683,
+   0.7716
+  ]
+ },
+ "ShallowConvNet": {
+  "bien": 54,
+  "de": 65,
+  "acierto": 0.8308,
+  "intervalo": [
+   0.7218,
+   0.9028
+  ],
+  "equilibrado": 0.8372,
+  "por_grupo": [
+   {
+    "bien": 26,
+    "de": 29
+   },
+   {
+    "bien": 28,
+    "de": 36
+   }
+  ],
+  "mas_comun": 0.5538,
+  "confusion": [
+   [
+    26,
+    3
+   ],
+   [
+    8,
+    28
+   ]
+  ],
+  "auc": 0.9205,
+  "repartos": [
+   0.8027,
+   0.8233,
+   0.8683
+  ]
+ }
+}
